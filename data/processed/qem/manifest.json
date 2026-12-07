@@ -1,14 +1,14 @@
 {
  "format": 1,
- "latest_day": "2026-11-29",
- "published": "2026-11-30T15:05:03Z",
+ "latest_day": "2026-12-06",
+ "published": "2026-12-07T14:05:20Z",
  "files": {
   "data.json": {
-   "sha256": "92b4d0a05352e76603241d0b72431df44afe550e57cc0507cb20335d6033d0f8",
-   "bytes": 2278632
+   "sha256": "7648c35e844257fe352477c4aa66f9e4df480c3d918cf6a33c9ced6075b8d4ab",
+   "bytes": 2635726
   },
   "layers/layers.json": {
-   "sha256": "5285330ee646725beed142369ac34f6b1e27a99d1239b1b046ad8733e61451b5",
+   "sha256": "fad6136da3d6fcf4cfec30336eb3122fd5f5dbbe74840327b6767966f579a380",
    "bytes": 4450
   },
   "layers/ocf-eez-protection-finance.geojson": {
@@ -20,16 +20,16 @@
    "bytes": 5122965
   },
   "layers/ocf-ocean-observations.geojson": {
-   "sha256": "21ef4b4a725f1e9c07b6ef18c587bb32b3f2d5076ad670abb1ce8a88433c0b7d",
-   "bytes": 586141
+   "sha256": "8bc503d52c08ad6f71f3f1ad6551e87b680d16fbd6920ec24f2a10e2977c173f",
+   "bytes": 700050
   },
   "layers/ocf-reef-heat-stress.geojson": {
-   "sha256": "78a493d4d474706c577f2d5883e66495b624ffeb708dc6026e3d946ba56a3d09",
-   "bytes": 2845
+   "sha256": "99eb16c86e8a2c335cba0530d3f9bf0a666cd678d45818073166df72009351a7",
+   "bytes": 2848
   },
   "layers/ocf-sargassum.geojson": {
-   "sha256": "f9a3bdc32769a7ab059fb743ca8712a8745ff590050d49846af93fc4bb331cad",
-   "bytes": 4823
+   "sha256": "4e94bd29ef25f12c5022c6623b5ef9af7712d9e741f38fb73c11a9c0f0bd8bdd",
+   "bytes": 4820
   }
  }
 }

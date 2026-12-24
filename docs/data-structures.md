@@ -84,4 +84,5 @@ A reef can show high `dhw` with `alert` 0 after a heatwave passes: `alert` follo
 
 ## Changes
 
-- **Next export (16 November 2026):** Argo positions rounded to 4 decimals and CRW anomalies and aid shares to 2 (they carried float32 noise such as `0.7000000000000001`); IATI records of one activity folded into one `aid` row with `related_ids`; `owid[]` added to each country.
+- **First export made with the QEM of 24 December 2026 or later (hub-culture/qem#31):** Argo positions rounded to 4 decimals and CRW anomalies and aid shares to 2 (they carried float32 noise such as `0.7000000000000001`); IATI records of one activity folded into one `aid` row with `related_ids`.
+- **November 2026:** `owid[]` added to each country.

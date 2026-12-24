@@ -110,6 +110,42 @@
       "about": "Daily coral bleaching heat stress at reef sites: Coral Reef Watch's own Bleaching Alert Area level (No Stress, Watch, Warning, Alert Level 1, Alert Level 2), Degree Heating Weeks, HotSpot and SST anomaly. Heat stress is only meaningful over reefs, so it's fetched for the reef sites, not every place. Two days late, like OISST."
     },
     {
+      "id": "noaa-chla",
+      "name": "NOAA-20 VIIRS chlorophyll-a, weekly (via NOAA CoastWatch ERDDAP)",
+      "home": "https://coastwatch.noaa.gov/erddap/griddap/noaacwN20VIIRSchlaWeekly.html",
+      "programme": "ocean",
+      "role": "phyto",
+      "access": "open",
+      "live": true,
+      "on_ocf_list": true,
+      "licence": "US Government work, public domain; credit NOAA CoastWatch.",
+      "about": "Phytoplankton from space: chlorophyll-a (mg m-3) at each place from NOAA-20's VIIRS ocean colour, as a weekly composite so cloudy days don't leave gaps. Composites appear about ten days after their week, so each snapshot asks for the one ten days before. NOAA-20 carries on after S-NPP's end of mission in November 2026."
+    },
+    {
+      "id": "noaa-chla-anomaly",
+      "name": "NOAA-20 VIIRS chlorophyll-a anomaly, daily (via NOAA CoastWatch ERDDAP)",
+      "home": "https://coastwatch.noaa.gov/erddap/griddap/noaacwN20VIIRSchlanomratDaily.html",
+      "programme": "ocean",
+      "role": "phyto",
+      "access": "open",
+      "live": true,
+      "on_ocf_list": true,
+      "licence": "US Government work, public domain; credit NOAA CoastWatch.",
+      "about": "NOAA's daily bloom-detection signal at each place: the ratio of the chlorophyll-a anomaly over the previous 61-day composite, so a sudden bloom or a drop stands out from the past two months. Above 0 means more chlorophyll than of late, below 0 less. About three days late; cloud-covered days give no value."
+    },
+    {
+      "id": "argo-bgc",
+      "name": "BGC-Argo floats, chlorophyll-a (via Ifremer ERDDAP)",
+      "home": "https://biogeochemical-argo.org",
+      "programme": "ocean",
+      "role": "phyto",
+      "access": "open",
+      "live": true,
+      "on_ocf_list": true,
+      "licence": "Argo data are free and unrestricted; cite Argo (doi:10.17882/42182).",
+      "about": "Phytoplankton measured in the water: near-surface (top 10 dbar) chlorophyll-a from Biogeochemical-Argo floats across the Atlantic, from their fluorescence sensors (the adjusted, synthetic BGC profiles), one reading per profile. An in-water check on the satellites."
+    },
+    {
       "id": "obis",
       "name": "OBIS (Ocean Biodiversity Information System)",
       "home": "https://obis.org",
@@ -154,8 +190,8 @@
       "access": "open",
       "live": true,
       "on_ocf_list": true,
-      "licence": "CC BY 4.0, crediting Our World in Data and the producer named on each chart (FAO; Global Carbon Project). Third-party data keep their own licence; the API answers 403 for data that can't be redistributed.",
-      "about": "Country context for the Atlantic Rim from Our World in Data's chart API (ourworldindata.org/grapher/<slug>.csv, with <slug>.metadata.json beside it): wild-catch and farmed fish production and seafood eaten per person (FAO), and CO2 emissions per person, by consumption and cumulative (Global Carbon Project). OWID passes these producers' data on, so each value carries its producer as its upstream lineage and is never an independent voice beside that producer. Marine protected areas are left out: OWID's figures are the World Bank's, which wb-indicators already reads. Indicator specks stay on the line."
+      "licence": "CC BY 4.0, crediting Our World in Data and the producer named on each chart (FAO; Global Carbon Project; Sea Around Us). Third-party data keep their own licence; the API answers 403 for data that can't be redistributed.",
+      "about": "Country context for the Atlantic Rim from Our World in Data's chart API (ourworldindata.org/grapher/<slug>.csv, with <slug>.metadata.json beside it): wild-catch and farmed fish production and seafood eaten per person (FAO), wild catch by fishing gear, one series per gear (Sea Around Us), and CO2 emissions per person, by consumption and cumulative (Global Carbon Project). OWID passes these producers' data on, so each value carries its producer as its upstream lineage and is never an independent voice beside that producer. Marine protected areas are left out: OWID's figures are the World Bank's, which wb-indicators already reads. Indicator specks stay on the line."
     },
     {
       "id": "wb-projects",
@@ -408,6 +444,42 @@
       "on_ocf_list": true,
       "licence": "See provider terms.",
       "about": "Commercial maritime data platform. Paid API only."
+    },
+    {
+      "id": "protected-planet",
+      "name": "Protected Planet (WDPA)",
+      "home": "https://www.protectedplanet.net",
+      "programme": "ocean",
+      "role": "boundary",
+      "access": "token",
+      "live": false,
+      "on_ocf_list": true,
+      "licence": "See provider terms.",
+      "about": "The World Database on Protected Areas from UNEP-WCMC and IUCN: marine protected areas with their boundaries, designation and governance, and each country's marine coverage. The live MPA layer behind the ODI's protection pages and the BBNJ and MPA plan; wb-indicators carries only the World Bank's yearly share. API token on request. Commercial use needs UNEP-WCMC's permission (IBAT). Adapter not written yet."
+    },
+    {
+      "id": "sea-around-us",
+      "name": "Sea Around Us",
+      "home": "https://www.seaaroundus.org",
+      "programme": "ocean",
+      "role": "reference",
+      "access": "open",
+      "live": false,
+      "on_ocf_list": true,
+      "licence": "See provider terms.",
+      "about": "Reconstructed catch by EEZ, gear, sector (industrial, artisanal, subsistence, recreational) and fishing country since 1950, including the unreported catch official statistics miss. Its gear series already come in through the owid source; a direct adapter would add catch by EEZ and by sector. Adapter not written yet."
+    },
+    {
+      "id": "ram-legacy",
+      "name": "RAM Legacy Stock Assessment Database",
+      "home": "https://www.ramlegacy.org",
+      "programme": "ocean",
+      "role": "reference",
+      "access": "portal",
+      "live": false,
+      "on_ocf_list": true,
+      "licence": "See provider terms.",
+      "about": "Assessed biomass and fishing pressure for over 1,200 fish stocks, set against the levels for maximum sustainable yield. Stock by stock, not country by country; published as versioned downloads (Zenodo), so suited to a periodic import rather than a weekly query. Thin in Africa, Asia and Latin America."
     },
     {
       "id": "gml-co2-daily",
@@ -684,6 +756,150 @@
       "on_ocf_list": false,
       "licence": "Free for non-commercial research and development; commercial use or redistribution needs Carbon Mapper's agreement (Terms of Use).",
       "about": "Facility-scale methane and CO2 plumes with emission rates, from the Tanager satellites and airborne spectrometers, published within weeks of observation, via a public API (free account). An independent remote-sensing lineage to check Climate TRACE's asset estimates against: when both see the same facility, the QEM can triangulate an emission claim instead of carrying one model's word. Checked 13 November 2026."
+    },
+    {
+      "id": "restor",
+      "name": "Restor",
+      "home": "https://restor.eco",
+      "programme": "bermuda-standard",
+      "role": "occurrence",
+      "access": "account",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "Restoration and conservation sites mapped by their stewards, with ecological context for each site (ETH Zurich). Self-reported. Site data are shared at each owner's choice."
+    },
+    {
+      "id": "cad-trust",
+      "name": "Climate Action Data Trust",
+      "home": "https://climateactiondata.org",
+      "programme": "bermuda-standard",
+      "role": "reference",
+      "access": "open",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "Metadata on carbon projects and units across the major registries (Verra, Gold Standard and others) in one layer, to spot projects listed twice."
+    },
+    {
+      "id": "berkeley-vrod",
+      "name": "Berkeley Carbon Trading Project: Voluntary Registry Offsets Database",
+      "home": "https://gspp.berkeley.edu/research-and-impact/centers/cepp/projects/berkeley-carbon-trading-project/offsets-database",
+      "programme": "bermuda-standard",
+      "role": "reference",
+      "access": "portal",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "Every project, issuance and retirement on the voluntary-market registries, in one spreadsheet updated a few times a year: suited to a periodic import."
+    },
+    {
+      "id": "global-forest-watch",
+      "name": "Global Forest Watch",
+      "home": "https://www.globalforestwatch.org",
+      "programme": "bermuda-standard",
+      "role": "pressure",
+      "access": "token",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "Tree-cover loss and gain, primary forest and deforestation alerts by country and area (World Resources Institute). Data API with a free key."
+    },
+    {
+      "id": "key-biodiversity-areas",
+      "name": "Key Biodiversity Areas",
+      "home": "https://www.keybiodiversityareas.org",
+      "programme": "bermuda-standard",
+      "role": "boundary",
+      "access": "account",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "Sites that matter most for biodiversity, on land and at sea. The share protected already comes in as SDG 14.5.1 through un-sdg; the boundaries are on request, and commercial use goes through IBAT."
+    },
+    {
+      "id": "one-earth-bioregions",
+      "name": "One Earth Bioregions",
+      "home": "https://www.oneearth.org/bioregions",
+      "programme": "bermuda-standard",
+      "role": "boundary",
+      "access": "portal",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "185 bioregions within the world's realms, as one download of boundaries. Already used to weight VO2; the QEM could tag every speck with its bioregion."
+    },
+    {
+      "id": "walker-land-carbon",
+      "name": "Walker et al. (2022): potential carbon storage on land",
+      "home": "https://doi.org/10.1073/pnas.2111312119",
+      "programme": "bermuda-standard",
+      "role": "reference",
+      "access": "portal",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "Global maps of current and potential carbon stored in vegetation and soil (PNAS 2022). A one-off import: the potential side of a potential-against-activated land layer."
+    },
+    {
+      "id": "roe-land-mitigation",
+      "name": "Roe et al. (2021): land-sector mitigation by country",
+      "home": "https://doi.org/10.1111/gcb.15873",
+      "programme": "bermuda-standard",
+      "role": "indicator",
+      "access": "portal",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "Technical and cost-effective mitigation potential of land-based measures, country by country (Global Change Biology 2021). A one-off import from the paper's data."
+    },
+    {
+      "id": "worldclim",
+      "name": "WorldClim",
+      "home": "https://www.worldclim.org",
+      "programme": "bermuda-standard",
+      "role": "model",
+      "access": "portal",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "Gridded historical climate and downscaled CMIP6 projections to 2100: temperature and rainfall for species suitability and permanence risk."
+    },
+    {
+      "id": "nasa-nex-gddp",
+      "name": "NASA NEX-GDDP-CMIP6",
+      "home": "https://www.nccs.nasa.gov/services/data-collections/land-based-products/nex-gddp-cmip6",
+      "programme": "bermuda-standard",
+      "role": "model",
+      "access": "open",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "Daily downscaled CMIP6 projections at 0.25 degrees for several emissions scenarios, open on AWS. Heavy: read for chosen sites or regions, not whole grids."
+    },
+    {
+      "id": "soilgrids",
+      "name": "ISRIC SoilGrids",
+      "home": "https://soilgrids.org",
+      "programme": "bermuda-standard",
+      "role": "reference",
+      "access": "open",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "Global soil properties at 250 m, including soil organic carbon and water-holding capacity, read for a point or an area."
+    },
+    {
+      "id": "cifor-icraf-trees",
+      "name": "CIFOR-ICRAF tree and agroforestry databases",
+      "home": "https://www.cifor-icraf.org",
+      "programme": "bermuda-standard",
+      "role": "reference",
+      "access": "portal",
+      "live": false,
+      "on_ocf_list": false,
+      "licence": "See provider terms.",
+      "about": "Which trees grow where and what they're used for (the Agroforestry Species Switchboard, GlobalUsefulNativeTrees): species choice for agroforestry and restoration, set against future climate."
     }
   ]
 }
